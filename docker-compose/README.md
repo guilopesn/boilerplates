@@ -6,6 +6,10 @@
 
 ## Manifests
 
+- MinIO
+
+  1. [Standalone](./minio/README.md)
+
 - PostgreSQL
 
   1.  [Standalone](./postgresql/README.md)
