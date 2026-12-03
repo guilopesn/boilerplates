@@ -26,11 +26,11 @@ spec:
       restartPolicy: Always
       containers:
         - name: redis
-          image: bitnami/redis:7
+          image: docker.io/bitnamilegacy/redis:7
           imagePullPolicy: Always
           envFrom:
-          - configMapRef:
-              name: redis-cm
+            - configMapRef:
+                name: redis-cm
           resources:
             requests:
               cpu: 50m
@@ -46,21 +46,21 @@ spec:
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 10
-            tcpSocket: 
+            tcpSocket:
               port: 6379
           readinessProbe:
             periodSeconds: 60
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 3
-            tcpSocket: 
+            tcpSocket:
               port: 6379
           livenessProbe:
             periodSeconds: 60
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 3
-            tcpSocket: 
+            tcpSocket:
               port: 6379
           volumeMounts:
             - name: redis-pvc
