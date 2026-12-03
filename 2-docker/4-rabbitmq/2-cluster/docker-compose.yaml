@@ -2,25 +2,25 @@ version: "3"
 name: rabbitmq-cluster
 
 services:
-  rabbitmq-master:
+  rabbitmq-main:
     image: docker.io/rabbitmq:3-management-alpine
-    hostname: rabbitmq-master
-    env_file: .env-master
+    hostname: rabbitmq-main
+    env_file: .env-main
     entrypoint: /usr/local/bin/cluster-entrypoint.sh
     volumes:
       - ./.erlang.cookie:/var/lib/rabbitmq/.erlang.cookie
       - ./cluster-entrypoint.sh:/usr/local/bin/cluster-entrypoint.sh
 
-  rabbitmq-slave:
+  rabbitmq-replica:
     image: rabbitmq:3-management-alpine
-    hostname: rabbitmq-slave
-    env_file: .env-slave
+    hostname: rabbitmq-replica
+    env_file: .env-replica
     entrypoint: /usr/local/bin/cluster-entrypoint.sh
     volumes:
       - ./.erlang.cookie:/var/lib/rabbitmq/.erlang.cookie
       - ./cluster-entrypoint.sh:/usr/local/bin/cluster-entrypoint.sh
     depends_on:
-      - rabbitmq-master
+      - rabbitmq-main
 
   haproxy:
     image: haproxy:1.7
@@ -30,5 +30,5 @@ services:
       - 15672:15672
       - 5672:5672
     depends_on:
-      - rabbitmq-master
-      - rabbitmq-slave
+      - rabbitmq-main
+      - rabbitmq-replica

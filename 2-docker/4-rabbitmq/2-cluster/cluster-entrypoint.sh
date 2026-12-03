@@ -8,7 +8,7 @@ HOSTNAME=`env hostname`
 
 echo "Starting RabbitMQ Server For host: " $HOSTNAME
 
-if [ -z "$RABBITMQ_CLUSTER_MASTER_HOST" ]; then
+if [ -z "$RABBITMQ_CLUSTER_MAIN_HOST" ]; then
     /usr/local/bin/docker-entrypoint.sh rabbitmq-server&
     
     sleep 5
@@ -23,7 +23,7 @@ else
     
     rabbitmqctl stop_app
 
-    rabbitmqctl join_cluster rabbit@$RABBITMQ_CLUSTER_MASTER_HOST
+    rabbitmqctl join_cluster rabbit@$RABBITMQ_CLUSTER_MAIN_HOST
     
     rabbitmqctl start_app
 fi
