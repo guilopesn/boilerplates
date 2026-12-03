@@ -1,15 +1,13 @@
-<h1 align="center">Boilerplates</h1>
+# Boilerplates
 
-<p align="center">
-    A simple way to store projects and files that might be useful
-</p>
+A simple way to store scripts and files that might be useful
 
-## Boilerplates
+## Resources
 
-1. [Docker Compose Manifests](./docker-compose/README.md)
-2. [GitHub Actions Manifests](./github-actions/README.md)
-3. [Kubernetes Manifests](./kubernetes/README.md)
-4. [Linux Scripts](./linux-scripts/README.md)
+1. [Linux Scripts](./1-linux-scripts/README.md)
+2. [Docker Manifests](./2-docker/README.md)
+3. [Kubernetes Manifests](./3-kubernetes/README.md)
+4. [GitHub Actions Workflows](./4-github-actions/README.md)
 
 ## Stay in touch
 
@@ -17,4 +15,4 @@
 
 ## License
 
-Boilerplates is licensed under [MIT](LICENSE).
+This repository and all it's contents is licensed under [MIT](LICENSE).
