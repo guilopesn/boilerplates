@@ -1,0 +1,29 @@
+version: "1"
+name: redis-cluster
+
+services:
+  redis-main:
+    image: docker.io/bitnamilegacy/redis:7.0
+    hostname: redis-main
+    env_file: .env-main
+    ports:
+      - 6379:6379
+    volumes:
+      - redis_main_data:/bitnami/redis
+
+  redis-replica:
+    image: docker.io/bitnamilegacy/redis:7.0
+    hostname: redis-replica
+    env_file: .env-replica
+    ports:
+      - 6380:6379
+    volumes:
+      - redis_replica_data:/bitnami/redis
+    depends_on:
+      - redis-main
+
+volumes:
+  redis_main_data:
+    driver: local
+  redis_replica_data:
+    driver: local
