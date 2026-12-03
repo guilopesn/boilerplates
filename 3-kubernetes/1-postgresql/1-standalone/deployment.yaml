@@ -20,17 +20,17 @@ spec:
         app: postgresql
     spec:
       volumes:
-      - name: postgresql-pvc
-        persistentVolumeClaim:
-          claimName: postgresql-pvc
+        - name: postgresql
+          persistentVolumeClaim:
+            claimName: postgresql
       restartPolicy: Always
       containers:
         - name: postgresql
-          image: bitnami/postgresql:13
+          image: docker.io/bitnamilegacy/postgresql:13
           imagePullPolicy: IfNotPresent
           envFrom:
-          - configMapRef:
-              name: postgresql-cm
+            - configMapRef:
+                name: postgresql
           resources:
             requests:
               cpu: 100m
@@ -45,22 +45,22 @@ spec:
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 10
-            tcpSocket: 
+            tcpSocket:
               port: 5432
           readinessProbe:
             periodSeconds: 10
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 3
-            tcpSocket: 
+            tcpSocket:
               port: 5432
           livenessProbe:
             periodSeconds: 10
             timeoutSeconds: 5
             successThreshold: 1
             failureThreshold: 3
-            tcpSocket: 
+            tcpSocket:
               port: 5432
           volumeMounts:
-            - name: postgresql-pvc
+            - name: postgresql
               mountPath: /var/lib/postgresql/data

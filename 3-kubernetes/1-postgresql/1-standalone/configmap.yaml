@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: postgresql-cm
+  name: postgresql
   labels:
     app: postgresql
 data:
