@@ -3,7 +3,7 @@ name: postgresql
 
 services:
   postgresql:
-    image: docker.io/bitnami/postgresql:13
+    image: docker.io/bitnamilegacy/postgresql:13
     hostname: postgresql
     env_file: .env
     ports:

@@ -1,0 +1,29 @@
+version: "1"
+name: postgresql-cluster
+
+services:
+  postgresql-main:
+    image: docker.io/bitnamilegacy/postgresql:13
+    hostname: postgresql-main
+    env_file: .env-main
+    ports:
+      - 5432:5432
+    volumes:
+      - postgresql_main_data:/bitnami/postgresql
+
+  postgresql-replica:
+    image: docker.io/bitnamilegacy/postgresql:13
+    hostname: postgresql-replica
+    env_file: .env-replica
+    ports:
+      - 5433:5432
+    volumes:
+      - postgresql_replica_data:/bitnami/postgresql
+    depends_on:
+      - postgresql-main
+
+volumes:
+  postgresql_main_data:
+    driver: local
+  postgresql_replica_data:
+    driver: local
